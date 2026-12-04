@@ -1,5 +1,6 @@
 import {getPhotos} from './mock-data.js';
+import { renderCards } from './render-cards.js';
 
 const photos = getPhotos();
 
-console.log(photos);
+renderCards(photos);

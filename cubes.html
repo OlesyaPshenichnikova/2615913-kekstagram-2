@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            width: 831px;
+            margin: 100px auto 0;
+            background: bisque;
+            padding: 38px;
+        }
+
+        .list {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .cube {
+            width: 150px;
+            height: 150px;
+            background-color: red;
+            font-size: 30px;
+            outline: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <ul class="list">
+            <!-- <li class="cube" style="background-color: blue;">dfgdfgdfg</li> -->
+
+        </ul>
+    </div>
+
+    <script>
+        const colors = ['blue', 'brown', 'gray', 'black', 'purple', 'white', 'yellow', 'violet', 'blue', 'brown', 'gray', 'black', 'purple', 'black', 'purple', 'black', 'purple', 'black', 'purple'];
+        const containerElement = document.querySelector('.list');
+
+
+        colors.forEach((item, i) => {
+            const newCubeElement = document.createElement('li');
+            newCubeElement.classList.add('cube');
+            newCubeElement.textContent = i + ' ' + item;
+
+            newCubeElement.style.backgroundColor = item;
+            
+            if(item === 'black'){
+                newCubeElement.style.color = 'white';
+            }
+
+            newCubeElement.addEventListener('click', ()=>{
+                document.body.style.background = item;
+            });
+
+            containerElement.append(newCubeElement);
+        })
+    </script>
+</body>
+
+</html>
